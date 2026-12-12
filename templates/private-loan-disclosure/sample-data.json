@@ -1,0 +1,69 @@
+{
+  "noticeDate": "December 14, 2026",
+  "acceptBy": "January 13, 2027",
+  "rightToCancelDeadline": "January 16, 2027",
+  "applicationId": "SV-2026-04819",
+  "program": {
+    "name": "Undergraduate Fixed Rate",
+    "cosignerReleaseMonths": 24
+  },
+  "creditUnion": {
+    "name": "Summit Valley Credit Union",
+    "address": "100 Ridge Road, Madison, WI 53703",
+    "supportPhone": "(800) 555-0194",
+    "website": "summitvalley.example",
+    "logo": {
+      "_type": "image",
+      "source": "base64",
+      "format": "png",
+      "sizing": "fit-width",
+      "width": 180,
+      "data": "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"
+    }
+  },
+  "borrower": {
+    "firstName": "Jordan",
+    "fullName": "Jordan A. Rivera",
+    "address": {
+      "line1": "742 Evergreen Terrace, Apt 4B",
+      "city": "Madison",
+      "state": "WI",
+      "zip": "53703"
+    }
+  },
+  "school": {
+    "name": "Midwest State University",
+    "academicPeriod": "Fall 2026 – Spring 2027"
+  },
+  "terms": {
+    "apr": "6.62%",
+    "financeCharge": "$5,312.40",
+    "amountFinanced": "$14,500.00",
+    "totalOfPayments": "$19,812.40",
+    "loanAmount": "$14,500.00",
+    "interestRate": "6.49%",
+    "rateType": "fixed",
+    "repaymentTermMonths": 120,
+    "repaymentOption": "Immediate repayment",
+    "monthlyPayment": "$164.61",
+    "originationFee": "$0.00",
+    "firstPaymentDue": "February 15, 2027"
+  },
+  "disbursements": [
+    {
+      "date": "January 12, 2027",
+      "term": "Spring 2027",
+      "amount": "$7,250.00"
+    },
+    {
+      "date": "August 24, 2027",
+      "term": "Fall 2027",
+      "amount": "$7,250.00"
+    }
+  ],
+  "hasCosigner": true,
+  "cosigner": {
+    "fullName": "Maria L. Rivera",
+    "relationship": "parent"
+  }
+}

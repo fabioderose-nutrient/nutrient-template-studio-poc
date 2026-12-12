@@ -1,0 +1,13 @@
+# Upload only what the Vercel build needs.
+/*
+!api
+!server
+!src
+!templates
+!test
+!index.html
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!vercel.json

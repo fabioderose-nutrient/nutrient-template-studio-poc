@@ -1,0 +1,33 @@
+# Fly.io configuration for a private Nutrient Document Engine used by Template Studio.
+# It runs without a database ("processing-only" mode): template population and PDF conversion do not need one.
+# The app has no public IP address. Template Studio reaches it at http://<app>.flycast.
+app = "template-studio-engine"
+primary_region = "iad"
+
+[build]
+  image = "pspdfkit/document-engine:1.21.0"
+
+[env]
+  DASHBOARD_USERNAME = "dashboard"
+
+[[services]]
+  internal_port = 5000
+  protocol = "tcp"
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+
+  [[services.http_checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "30s"
+    method = "get"
+    path = "/healthcheck"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

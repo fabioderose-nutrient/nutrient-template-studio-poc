@@ -1,0 +1,60 @@
+{
+  "noticeDate": "December 14, 2026",
+  "noticeId": "AAN-2026-11873",
+  "applicationId": "SV-2026-05102",
+  "product": "private education loan",
+  "creditUnion": {
+    "name": "Summit Valley Credit Union",
+    "address": "100 Ridge Road, Madison, WI 53703"
+  },
+  "applicant": {
+    "fullName": "Taylor M. Brooks",
+    "address": {
+      "line1": "18 Lakeview Drive",
+      "city": "Middleton",
+      "state": "WI",
+      "zip": "53562"
+    }
+  },
+  "reasons": [
+    {
+      "text": "Limited credit experience"
+    },
+    {
+      "text": "Insufficient income for the total obligations requested"
+    },
+    {
+      "text": "Length of employment"
+    }
+  ],
+  "creditScore": {
+    "used": true,
+    "value": 612,
+    "rangeLow": 300,
+    "rangeHigh": 850,
+    "date": "December 9, 2026",
+    "keyFactors": [
+      {
+        "text": "Short length of credit history"
+      },
+      {
+        "text": "High balance compared to credit limits"
+      },
+      {
+        "text": "Number of recent inquiries"
+      }
+    ]
+  },
+  "bureau": {
+    "name": "Example Credit Bureau, Inc.",
+    "address": "P.O. Box 1000, Springfield, IL 62701",
+    "phone": "(800) 555-0123"
+  },
+  "canReapply": true,
+  "reapplyAfter": "March 1, 2027",
+  "officer": {
+    "name": "Elena Vance",
+    "title": "VP of Student Lending"
+  },
+  "regulator": "the National Credit Union Administration, Office of Consumer Financial Protection, 1775 Duke Street, Alexandria, VA 22314"
+}

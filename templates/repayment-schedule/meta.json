@@ -1,0 +1,6 @@
+{
+  "order": 3,
+  "name": "Repayment schedule",
+  "category": "Servicing · Statements",
+  "description": "Multi-page payment table built from a 36-item array, with a header row that repeats on each page."
+}

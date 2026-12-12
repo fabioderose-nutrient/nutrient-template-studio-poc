@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Template Studio · Word template editor</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23122b4a'/%3E%3Cpath d='M9 9h14M9 14h14M9 19h9' stroke='%2360aadc' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d4f7c" /><path d="M9 9h14M9 14h14M9 19h9" stroke="#8fd0ff" stroke-width="3" stroke-linecap="round" /></svg>
+        <span>Template Studio</span>
+      </div>
+
+      <div class="template-picker">
+        <label for="template-select" class="sr-only">Template</label>
+        <select id="template-select" disabled></select>
+        <span id="version-badge" class="badge" title="Version open in the editor"></span>
+        <span id="doc-state" class="doc-state" aria-live="polite"></span>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="role-picker" title="Simulates the permission your app grants to the signed-in user">
+          <span>Role</span>
+          <select id="role-select">
+            <option value="admin">Template admin</option>
+            <option value="viewer">Viewer (read only)</option>
+          </select>
+        </label>
+        <button id="history-btn" type="button" class="btn btn-ghost" disabled>History</button>
+        <div class="menu">
+          <button id="more-btn" type="button" class="btn btn-ghost" aria-haspopup="menu" aria-expanded="false" disabled>More ▾</button>
+          <div id="more-menu" class="menu-list" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="upload">Replace with a .docx file…</button>
+            <button type="button" role="menuitem" data-action="download-docx">Download template (.docx)</button>
+            <button type="button" role="menuitem" data-action="download-merged">Download merged document (.docx)</button>
+            <button type="button" role="menuitem" data-action="download-pdf">Download generated PDF</button>
+          </div>
+        </div>
+        <button id="discard-btn" type="button" class="btn btn-secondary" disabled>Discard changes</button>
+        <button id="save-btn" type="button" class="btn btn-primary" disabled>Save version</button>
+        <input id="docx-file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+      </div>
+    </header>
+
+    <main id="workspace" class="workspace">
+      <section class="pane pane-editor" aria-label="Word template">
+        <div class="pane-header">
+          <h2 class="pane-title">Template</h2>
+          <span id="editor-note" class="pane-note">Edits update the PDF right away. They are stored only when you save.</span>
+        </div>
+        <div id="readonly-banner" class="inline-alert inline-alert-info" hidden>Read only. Only template admins can change templates.</div>
+        <div class="editor-shell">
+          <div id="editor-loading" class="editor-loading" role="status">Loading editor…</div>
+          <div id="editor-host"></div>
+        </div>
+      </section>
+
+      <div class="splitter" data-index="0" role="separator" aria-orientation="vertical" aria-label="Resize template panel" tabindex="0"></div>
+
+      <section class="pane pane-data" aria-label="Test data and fields">
+        <div class="pane-header tabs" role="tablist">
+          <button type="button" role="tab" class="tab" data-tab="data" aria-selected="true">Test data</button>
+          <button type="button" role="tab" class="tab" data-tab="fields" aria-selected="false">Fields <span id="fields-badge" class="count" hidden></span></button>
+          <button type="button" role="tab" class="tab" data-tab="syntax" aria-selected="false">Syntax</button>
+        </div>
+
+        <div id="panel-data" class="tab-panel" role="tabpanel">
+          <div class="panel-toolbar">
+            <button id="format-json-btn" type="button" class="btn btn-small btn-ghost">Format</button>
+            <button id="reset-json-btn" type="button" class="btn btn-small btn-ghost">Reset</button>
+            <button id="save-json-btn" type="button" class="btn btn-small btn-secondary">Save as test data</button>
+          </div>
+          <div id="json-error" class="inline-alert inline-alert-error" role="alert" hidden></div>
+          <textarea id="json-input" class="json-textarea" spellcheck="false" aria-label="Test data (JSON)" title="The JSON payload your application sends with the template"></textarea>
+        </div>
+
+        <div id="panel-fields" class="tab-panel" role="tabpanel" hidden>
+          <div id="fields-summary" class="fields-summary"></div>
+          <div id="issues-list" class="issues"></div>
+          <h3 class="section-title">Fields in the template</h3>
+          <p class="panel-hint">Click a field to find it in the template.</p>
+          <div id="fields-list" class="fields-list"></div>
+          <h3 class="section-title">Data you can insert</h3>
+          <p class="panel-hint">Place the cursor in the template, then click Insert. Fields inside a list go inside its loop.</p>
+          <div id="data-paths" class="data-paths"></div>
+        </div>
+
+        <div id="panel-syntax" class="tab-panel syntax" role="tabpanel" hidden>
+          <p class="panel-hint">Checked against Document Engine 1.21.0 with the <code>{{ }}</code> delimiters used in this app.</p>
+          <h3 class="section-title">Values</h3>
+          <dl>
+            <dt><code>{{borrower.fullName}}</code></dt><dd>Inserts a value. Dots go into nested objects.</dd>
+            <dt><code>{{%creditUnion.logo}}</code></dt><dd>Inserts an image. The value is <code>{"_type":"image","source":"base64","format":"png","data":"…"}</code>.</dd>
+          </dl>
+          <h3 class="section-title">Conditions</h3>
+          <dl>
+            <dt><code>{{#hasCosigner}}…{{/hasCosigner}}</code></dt><dd>Shows the content when the value is <code>true</code>, an object or a non-empty list. Texts and numbers count as false, even when not empty.</dd>
+            <dt><code>{{^hasCosigner}}…{{/hasCosigner}}</code></dt><dd>Shows the content when the value is <code>false</code>, missing, a text, a number or an empty list.</dd>
+            <dt><code>{{#cosigner}}{{fullName}}{{/cosigner}}</code></dt><dd>Opens an object, so its fields can be written without the prefix.</dd>
+          </dl>
+          <h3 class="section-title">Loops (lists of objects)</h3>
+          <dl>
+            <dt>Table row</dt><dd>Put <code>{{#disbursements}}</code> in the first cell and <code>{{/disbursements}}</code> in the last cell. The row repeats once per item.</dd>
+            <dt>Bullet or numbered list</dt><dd>Write <code>{{p#reasons}}{{text}}{{/reasons}}</code> in one list paragraph. The paragraph repeats once per item.</dd>
+            <dt>Inside a sentence</dt><dd><code>{{#items}}{{label}}, {{/items}}</code> repeats the text inside one paragraph.</dd>
+            <dt>Scope</dt><dd>Inside a loop, a field is looked up in the item first, then in the rest of the data.</dd>
+          </dl>
+          <h3 class="section-title">Pitfalls</h3>
+          <p class="panel-hint">Document Engine reports none of these as errors. The Fields tab flags them.</p>
+          <ul class="pitfalls">
+            <li>A field with no value in the data renders as blank text.</li>
+            <li>A condition on a text or a number, such as <code>{{#middleName}}</code> with <code>"Ann"</code>, hides its content. Use <code>true</code> or <code>false</code>, or test a list or an object.</li>
+            <li><code>{{ name }}</code> with spaces renders blank. Write <code>{{name}}</code>.</li>
+            <li>A section that is never closed, or closed with another name, is ignored: its content always shows, once, whatever the data.</li>
+            <li><code>{{.}}</code>, <code>{{this}}</code> and list indexes such as <code>{{items.0.label}}</code> do not work. Use lists of objects.</li>
+            <li>Loop tags alone on their own line also repeat that empty line. Use a table row or <code>p#</code>.</li>
+            <li>To avoid a double space around an optional value, put the space inside a condition on a boolean: <code>{{#hasMiddleName}}{{middleName}} {{/hasMiddleName}}</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="splitter" data-index="1" role="separator" aria-orientation="vertical" aria-label="Resize preview panel" tabindex="0"></div>
+
+      <section class="pane pane-preview" aria-label="Generated PDF">
+        <div class="pane-header">
+          <h2 class="pane-title">Generated PDF</h2>
+          <span id="preview-status" class="pane-note preview-status" data-status="idle" data-revision="0" aria-live="polite">Waiting…</span>
+        </div>
+        <div id="preview-notice" class="inline-alert" role="status" aria-live="polite" hidden></div>
+        <div class="preview-shell">
+          <div id="pdf-viewer-host"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="save-dialog" class="dialog">
+      <form method="dialog">
+        <h2>Save a new version</h2>
+        <p id="save-summary" class="dialog-text"></p>
+        <div id="save-issues" class="inline-alert inline-alert-warn" hidden></div>
+        <label class="field">Your name<input id="save-author" type="text" maxlength="80" autocomplete="name" required /></label>
+        <label class="field">What changed<input id="save-note" type="text" maxlength="200" placeholder="For example: updated the right-to-cancel paragraph" /></label>
+        <div class="dialog-actions">
+          <button value="cancel" type="submit" class="btn btn-secondary" formnovalidate>Cancel</button>
+          <button id="save-confirm-btn" value="save" type="submit" class="btn btn-primary">Save version</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="history-dialog" class="dialog dialog-wide">
+      <form method="dialog">
+        <h2>Version history</h2>
+        <p class="dialog-text">Every save is kept. Open an older version to compare it or to restore it by saving it again.</p>
+        <table class="history-table">
+          <thead><tr><th>Version</th><th>Saved</th><th>By</th><th>Note</th><th></th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <div class="dialog-actions"><button value="close" type="submit" class="btn btn-secondary">Close</button></div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "template-studio-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Proof of concept: edit Word templates in the browser with Nutrient Document Authoring, test them against JSON data and preview the PDF that Nutrient Document Engine generates.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:web && esbuild server/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=build/server.js --banner:js=\"import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);\"",
+    "start": "node build/server.js",
+    "typecheck": "tsc --noEmit",
+    "templates": "python3 tools/make_templates.py",
+    "test": "esbuild test/*.test.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outdir=build/test && node --test build/test/*.test.js",
+    "build:web": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@nutrient-sdk/document-authoring": "^2.2.0",
+    "@nutrient-sdk/viewer": "^1.27.0",
+    "@vercel/blob": "^2.9.0",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

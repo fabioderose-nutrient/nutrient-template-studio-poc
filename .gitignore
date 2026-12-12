@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+test-results/
+__pycache__/
+*.log
+.DS_Store
+
+# Saved template versions (runtime data)
+data/
+
+# Secrets and customer files: never in git
+.env
+.env.*
+!.env.example
+keys/
+customer/
+
+# Deployment links
+.vercel

@@ -1,0 +1,14 @@
+# Local Nutrient Document Engine for Template Studio.
+# It runs without a database ("processing-only" mode): template population and PDF conversion do not need one.
+services:
+  document-engine:
+    image: pspdfkit/document-engine:${DOCUMENT_ENGINE_VERSION:-1.21.0}
+    environment:
+      API_AUTH_TOKEN: ${DOCUMENT_ENGINE_API_TOKEN:-secret}
+      SECRET_KEY_BASE: ${DOCUMENT_ENGINE_SECRET_KEY_BASE:-local-development-only-secret-key-base-change-me-0000000000000000}
+      DASHBOARD_USERNAME: dashboard
+      DASHBOARD_PASSWORD: ${DOCUMENT_ENGINE_DASHBOARD_PASSWORD:-secret}
+      # Empty: evaluation mode, with a watermark on each page.
+      LICENSE_KEY: ${DOCUMENT_ENGINE_LICENSE_KEY:-}
+    ports:
+      - "${DOCUMENT_ENGINE_PORT:-5050}:5000"

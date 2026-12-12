@@ -1,0 +1,312 @@
+{
+  "generatedOn": "December 14, 2026",
+  "loanNumber": "SV-L-778201",
+  "creditUnion": {
+    "name": "Summit Valley Credit Union",
+    "supportPhone": "(800) 555-0194"
+  },
+  "borrower": {
+    "fullName": "Jordan A. Rivera"
+  },
+  "program": {
+    "name": "Refinance · Fixed 3-year"
+  },
+  "summary": {
+    "principal": "$9,800.00",
+    "rate": "5.89% fixed",
+    "monthlyPayment": "$297.65",
+    "payoffDate": "Jan 15, 2030",
+    "totalInterest": "$915.29",
+    "totalPaid": "$10,715.29"
+  },
+  "payments": [
+    {
+      "n": 1,
+      "due": "Feb 15, 2027",
+      "payment": "$297.65",
+      "principal": "$249.55",
+      "interest": "$48.10",
+      "balance": "$9,550.45"
+    },
+    {
+      "n": 2,
+      "due": "Mar 15, 2027",
+      "payment": "$297.65",
+      "principal": "$250.77",
+      "interest": "$46.88",
+      "balance": "$9,299.68"
+    },
+    {
+      "n": 3,
+      "due": "Apr 15, 2027",
+      "payment": "$297.65",
+      "principal": "$252.00",
+      "interest": "$45.65",
+      "balance": "$9,047.68"
+    },
+    {
+      "n": 4,
+      "due": "May 15, 2027",
+      "payment": "$297.65",
+      "principal": "$253.24",
+      "interest": "$44.41",
+      "balance": "$8,794.44"
+    },
+    {
+      "n": 5,
+      "due": "Jun 15, 2027",
+      "payment": "$297.65",
+      "principal": "$254.48",
+      "interest": "$43.17",
+      "balance": "$8,539.96"
+    },
+    {
+      "n": 6,
+      "due": "Jul 15, 2027",
+      "payment": "$297.65",
+      "principal": "$255.73",
+      "interest": "$41.92",
+      "balance": "$8,284.23"
+    },
+    {
+      "n": 7,
+      "due": "Aug 15, 2027",
+      "payment": "$297.65",
+      "principal": "$256.99",
+      "interest": "$40.66",
+      "balance": "$8,027.24"
+    },
+    {
+      "n": 8,
+      "due": "Sep 15, 2027",
+      "payment": "$297.65",
+      "principal": "$258.25",
+      "interest": "$39.40",
+      "balance": "$7,768.99"
+    },
+    {
+      "n": 9,
+      "due": "Oct 15, 2027",
+      "payment": "$297.65",
+      "principal": "$259.52",
+      "interest": "$38.13",
+      "balance": "$7,509.47"
+    },
+    {
+      "n": 10,
+      "due": "Nov 15, 2027",
+      "payment": "$297.65",
+      "principal": "$260.79",
+      "interest": "$36.86",
+      "balance": "$7,248.68"
+    },
+    {
+      "n": 11,
+      "due": "Dec 15, 2027",
+      "payment": "$297.65",
+      "principal": "$262.07",
+      "interest": "$35.58",
+      "balance": "$6,986.61"
+    },
+    {
+      "n": 12,
+      "due": "Jan 15, 2028",
+      "payment": "$297.65",
+      "principal": "$263.36",
+      "interest": "$34.29",
+      "balance": "$6,723.25"
+    },
+    {
+      "n": 13,
+      "due": "Feb 15, 2028",
+      "payment": "$297.65",
+      "principal": "$264.65",
+      "interest": "$33.00",
+      "balance": "$6,458.60"
+    },
+    {
+      "n": 14,
+      "due": "Mar 15, 2028",
+      "payment": "$297.65",
+      "principal": "$265.95",
+      "interest": "$31.70",
+      "balance": "$6,192.65"
+    },
+    {
+      "n": 15,
+      "due": "Apr 15, 2028",
+      "payment": "$297.65",
+      "principal": "$267.25",
+      "interest": "$30.40",
+      "balance": "$5,925.40"
+    },
+    {
+      "n": 16,
+      "due": "May 15, 2028",
+      "payment": "$297.65",
+      "principal": "$268.57",
+      "interest": "$29.08",
+      "balance": "$5,656.83"
+    },
+    {
+      "n": 17,
+      "due": "Jun 15, 2028",
+      "payment": "$297.65",
+      "principal": "$269.88",
+      "interest": "$27.77",
+      "balance": "$5,386.95"
+    },
+    {
+      "n": 18,
+      "due": "Jul 15, 2028",
+      "payment": "$297.65",
+      "principal": "$271.21",
+      "interest": "$26.44",
+      "balance": "$5,115.74"
+    },
+    {
+      "n": 19,
+      "due": "Aug 15, 2028",
+      "payment": "$297.65",
+      "principal": "$272.54",
+      "interest": "$25.11",
+      "balance": "$4,843.20"
+    },
+    {
+      "n": 20,
+      "due": "Sep 15, 2028",
+      "payment": "$297.65",
+      "principal": "$273.88",
+      "interest": "$23.77",
+      "balance": "$4,569.32"
+    },
+    {
+      "n": 21,
+      "due": "Oct 15, 2028",
+      "payment": "$297.65",
+      "principal": "$275.22",
+      "interest": "$22.43",
+      "balance": "$4,294.10"
+    },
+    {
+      "n": 22,
+      "due": "Nov 15, 2028",
+      "payment": "$297.65",
+      "principal": "$276.57",
+      "interest": "$21.08",
+      "balance": "$4,017.53"
+    },
+    {
+      "n": 23,
+      "due": "Dec 15, 2028",
+      "payment": "$297.65",
+      "principal": "$277.93",
+      "interest": "$19.72",
+      "balance": "$3,739.60"
+    },
+    {
+      "n": 24,
+      "due": "Jan 15, 2029",
+      "payment": "$297.65",
+      "principal": "$279.29",
+      "interest": "$18.36",
+      "balance": "$3,460.31"
+    },
+    {
+      "n": 25,
+      "due": "Feb 15, 2029",
+      "payment": "$297.65",
+      "principal": "$280.67",
+      "interest": "$16.98",
+      "balance": "$3,179.64"
+    },
+    {
+      "n": 26,
+      "due": "Mar 15, 2029",
+      "payment": "$297.65",
+      "principal": "$282.04",
+      "interest": "$15.61",
+      "balance": "$2,897.60"
+    },
+    {
+      "n": 27,
+      "due": "Apr 15, 2029",
+      "payment": "$297.65",
+      "principal": "$283.43",
+      "interest": "$14.22",
+      "balance": "$2,614.17"
+    },
+    {
+      "n": 28,
+      "due": "May 15, 2029",
+      "payment": "$297.65",
+      "principal": "$284.82",
+      "interest": "$12.83",
+      "balance": "$2,329.35"
+    },
+    {
+      "n": 29,
+      "due": "Jun 15, 2029",
+      "payment": "$297.65",
+      "principal": "$286.22",
+      "interest": "$11.43",
+      "balance": "$2,043.13"
+    },
+    {
+      "n": 30,
+      "due": "Jul 15, 2029",
+      "payment": "$297.65",
+      "principal": "$287.62",
+      "interest": "$10.03",
+      "balance": "$1,755.51"
+    },
+    {
+      "n": 31,
+      "due": "Aug 15, 2029",
+      "payment": "$297.65",
+      "principal": "$289.03",
+      "interest": "$8.62",
+      "balance": "$1,466.48"
+    },
+    {
+      "n": 32,
+      "due": "Sep 15, 2029",
+      "payment": "$297.65",
+      "principal": "$290.45",
+      "interest": "$7.20",
+      "balance": "$1,176.03"
+    },
+    {
+      "n": 33,
+      "due": "Oct 15, 2029",
+      "payment": "$297.65",
+      "principal": "$291.88",
+      "interest": "$5.77",
+      "balance": "$884.15"
+    },
+    {
+      "n": 34,
+      "due": "Nov 15, 2029",
+      "payment": "$297.65",
+      "principal": "$293.31",
+      "interest": "$4.34",
+      "balance": "$590.84"
+    },
+    {
+      "n": 35,
+      "due": "Dec 15, 2029",
+      "payment": "$297.65",
+      "principal": "$294.75",
+      "interest": "$2.90",
+      "balance": "$296.09"
+    },
+    {
+      "n": 36,
+      "due": "Jan 15, 2030",
+      "payment": "$297.54",
+      "principal": "$296.09",
+      "interest": "$1.45",
+      "balance": "$0.00"
+    }
+  ]
+}
